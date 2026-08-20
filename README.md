@@ -5,6 +5,11 @@ A dark, Microsoft-inspired learning path tracker designed for **MIC Development 
 The platform helps learners choose a Microsoft technology domain, follow a prerequisite-based learning journey, track their progress, access Microsoft Learn resources, and receive AI-powered explanations for their next learning step.
 
 ---
+## 🌐 Live Demo
+
+**Live Application:** https://microsoft-learning-path-tracker-production.up.railway.app/
+
+---
 
 ## 🚀 Overview
 
@@ -63,71 +68,13 @@ Learn the foundations of:
 
 ### 📚 Structured Learning Paths
 
-Learning steps are arranged according to prerequisites, allowing learners to build knowledge progressively.
-
-Each learning step can be:
-
-- **Completed**
-- **Available**
-- **Locked**
-
-A learner must complete the prerequisite step before the next step becomes available.
-
----
-
 ### 📊 Progress Tracking
-
-The application tracks the learner's progress and displays:
-
-- Completion percentage
-- Completed steps
-- Available steps
-- Locked steps
-- Total completed steps
-- Progress bar
-
-Progress is stored in the browser using `localStorage`.
-
----
-
-### 🔗 Microsoft Learn Resources
-
-Every learning step provides a link to the relevant Microsoft Learn resource.
-
-Learners can open the resource directly from the application.
-
----
 
 ### ✨ AI Learning Guide
 
-After a learner completes a step, the application determines the next available step using prerequisite logic.
-
-Google Gemini AI then provides a short explanation of **why that step comes next**.
-
-The AI does not decide the learning path.
-
-The application's prerequisite logic determines the next step, while Gemini explains the progression.
-
----
-
 ### 🔄 Reset Progress
 
-Learners can reset their saved progress and restart the learning journey.
-
----
-
 ### 🌙 Microsoft-Inspired Dark Theme
-
-The interface includes:
-
-- Dark navy backgrounds
-- Microsoft-inspired blue accents
-- Fluent-inspired UI
-- Microsoft logo
-- Glass-style cards
-- Responsive layouts
-- Progress indicators
-- Interactive learning path cards
 
 ---
 
@@ -172,94 +119,6 @@ The application continues to work even if the Gemini API is unavailable.
 If the AI request fails, the application displays a predefined fallback explanation.
 
 This prevents an external AI API failure from breaking the learning tracker.
-
----
-
-# 🧠 Learning Path Logic
-
-The learning paths are stored in:
-
-```text
-data/paths.js
-```
-
-Each learning step contains information such as:
-
-```javascript
-{
-    id: "azure-management",
-    title: "Describe Azure management and governance",
-    type: "Microsoft Learn Learning Path",
-    duration: "1 hr 21 min",
-    prerequisite: "azure-architecture",
-    url: "https://learn.microsoft.com/"
-}
-```
-
-The `prerequisite` property determines the order of the learning journey.
-
-### Step States
-
-**Completed**
-
-The learner has completed the step.
-
-**Available**
-
-The learner has completed the required prerequisite and can now complete the step.
-
-**Locked**
-
-The required prerequisite has not yet been completed.
-
----
-
-# 🎓 Learning Journeys
-
-## ☁️ Cloud
-
-```text
-Describe cloud concepts
-        ↓
-Describe Azure architecture and services
-        ↓
-Describe Azure management and governance
-        ↓
-Apply Azure skills in guided projects
-        ↓
-Microsoft Certified: Azure Fundamentals
-(AZ-900)
-```
-
----
-
-## 🤖 AI & Data
-
-```text
-AI concepts for developers and technology professionals
-        ↓
-Get started with AI applications and agents on Azure
-        ↓
-Microsoft Certified: Azure AI Fundamentals
-(AI-901)
-```
-
----
-
-## 🔐 Security
-
-```text
-Introduction to security, compliance, and identity concepts
-        ↓
-Introduction to Microsoft Entra
-        ↓
-Introduction to Microsoft security solutions
-        ↓
-Introduction to Microsoft Purview
-        ↓
-Microsoft Certified: Security, Compliance, and Identity Fundamentals
-(SC-900)
-```
 
 ---
 
@@ -340,34 +199,6 @@ Microsoft-Learning-Path-Tracker/
 
 ---
 
-# 🔐 Environment Variables
-
-The Gemini API key is stored locally in a `.env` file.
-
-Create a file named:
-
-```text
-.env
-```
-
-Add:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-The actual API key should never be placed directly inside:
-
-- `index.html`
-- `script.js`
-- `paths.js`
-- `README.md`
-- `server.js`
-
-The `.env` file is excluded from Git using `.gitignore`.
-
----
-
 # ▶️ Running the Project Locally
 
 ### 1. Clone the repository
@@ -407,48 +238,6 @@ http://localhost:3000
 ```
 
 Open the address in your browser.
-
----
-
-# 🔌 Backend API
-
-The application provides the following API endpoint:
-
-```text
-POST /api/explain
-```
-
-The frontend sends the completed and next learning steps to the Express backend.
-
-The backend communicates with Google Gemini and returns an explanation to the frontend.
-
----
-
-# 🌐 Application Architecture
-
-```text
-                  Browser
-                     │
-                     │
-        ┌────────────┴────────────┐
-        │                         │
-    index.html               script.js
-        │                         │
-        │                    /api/explain
-        │                         │
-        └────────────┬────────────┘
-                     ↓
-                Express.js
-                     │
-                     ↓
-               Gemini API
-                     │
-                     ↓
-              AI Explanation
-                     │
-                     ↓
-                  Browser
-```
 
 ---
 
@@ -494,19 +283,6 @@ The website includes:
 - Microsoft Learn links
 - Reset progress functionality
 - Responsive design
-
----
-
-# 🎯 Target Audience
-
-The project is designed for:
-
-- Students
-- Freshers
-- Beginners
-- Developers starting with Microsoft technologies
-- Learners preparing for Microsoft fundamentals certifications
-- Candidates participating in MIC Development Recruitment
 
 ---
 
