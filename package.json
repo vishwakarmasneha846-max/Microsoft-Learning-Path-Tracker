@@ -1,0 +1,16 @@
+{
+  "name": "microsoft-learning-path-tracker",
+  "version": "1.0.0",
+  "description": "Microsoft learning path tracker with AI explanations",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "groq-sdk": "^1.5.0",
+    "openai": "^5.19.1"
+  }
+}

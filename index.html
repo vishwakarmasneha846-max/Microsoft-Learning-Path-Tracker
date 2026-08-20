@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+ <link rel="icon" type="image/png" href="/images/icons.png">
+
+    <title>Microsoft Learning Path Tracker</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <svg
+                class="microsoft-logo"
+                viewBox="0 0 23 23"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect x="0" y="0" width="11" height="11" fill="#f25022"/>
+                <rect x="12" y="0" width="11" height="11" fill="#7fba00"/>
+                <rect x="0" y="12" width="11" height="11" fill="#00a4ef"/>
+                <rect x="12" y="12" width="11" height="11" fill="#ffb900"/>
+            </svg>
+
+            <span class="app-name">
+                Microsoft Learning Path Tracker
+            </span>
+
+        </div>
+
+        <div class="header-progress">
+            <span id="headerProgress">Progress: 0% Complete</span>
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main>
+
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    MIC DEVELOPMENT RECRUITMENT
+                </div>
+
+                <h1>
+                    Build your
+                    <span>Microsoft</span>
+                    learning journey.
+                </h1>
+
+                <p>
+                    Choose a technology domain, follow a structured
+                    prerequisite-based learning path, and track your
+                    progress step by step.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#domains" class="primary-button">
+                        Start Learning
+                    </a>
+
+                    <a href="#how-it-works" class="secondary-button">
+                        How it works
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             STATS
+        ========================== -->
+
+        <section class="stats-section">
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    03
+                </div>
+
+                <div class="stat-label">
+                    Technology Domains
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    15+
+                </div>
+
+                <div class="stat-label">
+                    Learning Steps
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    100%
+                </div>
+
+                <div class="stat-label">
+                    Prerequisite Based
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number">
+                    AI
+                </div>
+
+                <div class="stat-label">
+                    Learning Guidance
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+
+        <section id="how-it-works" class="section">
+
+            <div class="section-heading center">
+
+                <span class="step-label">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    A smarter way to learn.
+                </h2>
+
+                <p>
+                    Follow a structured journey instead of randomly
+                    jumping between technologies.
+                </p>
+
+            </div>
+
+
+            <div class="how-grid">
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        01
+                    </div>
+
+                    <div class="how-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Choose a domain
+                    </h3>
+
+                    <p>
+                        Select Cloud, AI & Data, or Security based on
+                        the technology area you want to explore.
+                    </p>
+
+                </div>
+
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        02
+                    </div>
+
+                    <div class="how-icon">
+                        🧭
+                    </div>
+
+                    <h3>
+                        Follow the path
+                    </h3>
+
+                    <p>
+                        Complete each prerequisite before moving to
+                        the next learning step.
+                    </p>
+
+                </div>
+
+
+                <div class="how-card">
+
+                    <div class="how-number">
+                        03
+                    </div>
+
+                    <div class="how-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Track your progress
+                    </h3>
+
+                    <p>
+                        Monitor your completion percentage and unlock
+                        new learning opportunities as you progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DOMAIN PICKER
+        ========================== -->
+
+        <section id="domains" class="section">
+
+            <div class="section-heading">
+
+                <span class="step-label">
+                    STEP 01
+                </span>
+
+                <h2>
+                    Choose your domain
+                </h2>
+
+                <p>
+                    Select the area you want to explore.
+                </p>
+
+            </div>
+
+
+            <div id="domainContainer" class="domain-grid">
+
+
+                <!-- CLOUD -->
+
+                <div class="domain-card">
+
+                    <div class="domain-top">
+
+                        <div class="domain-icon">
+                            ☁️
+                        </div>
+
+                        <span class="domain-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Cloud
+                    </h3>
+
+                    <p>
+                        Build foundational Azure and cloud
+                        infrastructure skills.
+                    </p>
+
+                    <div class="domain-tags">
+
+                        <span>Azure</span>
+                        <span>Cloud</span>
+                        <span>Infrastructure</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI -->
+
+                <div class="domain-card">
+
+                    <div class="domain-top">
+
+                        <div class="domain-icon">
+                            🤖
+                        </div>
+
+                        <span class="domain-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        AI &amp; Data
+                    </h3>
+
+                    <p>
+                        Build foundational AI and data skills
+                        and prepare for Azure AI Fundamentals.
+                    </p>
+
+                    <div class="domain-tags">
+
+                        <span>AI</span>
+                        <span>Data</span>
+                        <span>Azure AI</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="domain-card">
+
+                    <div class="domain-top">
+
+                        <div class="domain-icon">
+                            🔐
+                        </div>
+
+                        <span class="domain-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Security
+                    </h3>
+
+                    <p>
+                        Build foundational security, compliance,
+                        and identity knowledge for SC-900.
+                    </p>
+
+                    <div class="domain-tags">
+
+                        <span>Security</span>
+                        <span>Identity</span>
+                        <span>Compliance</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LEARNING PATH
+        ========================== -->
+
+        <section id="learningSection" class="section hidden">
+
+            <div class="path-top">
+
+                <div>
+
+                    <span class="step-label">
+                        STEP 02
+                    </span>
+
+                    <h2 id="pathTitle">
+                        Learning Path
+                    </h2>
+
+                    <p id="pathDescription"></p>
+
+                </div>
+
+
+                <div id="goalIndicator" class="goal-indicator hidden">
+
+                    <span class="goal-icon">
+                        🎯
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Your Goal
+                        </strong>
+
+                        <span id="goalText"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-card">
+
+                    <div class="progress-header">
+
+                        <span>
+                            Your Progress
+                        </span>
+
+                        <strong id="progressPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="progressBar"
+                            class="progress-fill"
+                        ></div>
+
+                    </div>
+
+                    <p id="progressDetails">
+                        0 of 0 completed
+                    </p>
+
+                    <button
+                        id="resetProgressButton"
+                        class="reset-button"
+                        onclick="resetProgress()"
+                    >
+                        ↻ Reset Progress
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEGEND -->
+
+            <div class="legend">
+
+                <div>
+                    <span class="legend-dot completed-dot"></span>
+                    Completed
+                </div>
+
+                <div>
+                    <span class="legend-dot available-dot"></span>
+                    Available
+                </div>
+
+                <div>
+                    <span class="legend-dot locked-dot"></span>
+                    Locked
+                </div>
+
+            </div>
+
+
+            <!-- PATH -->
+
+            <div
+                id="pathContainer"
+                class="path-container"
+            >
+                <!-- JavaScript creates steps -->
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SKILLS SECTION
+        ========================== -->
+
+        <section class="section skills-section">
+
+            <div class="section-heading center">
+
+                <span class="step-label">
+                    YOUR JOURNEY
+                </span>
+
+                <h2>
+                    What you'll build.
+                </h2>
+
+                <p>
+                    Develop a strong technical foundation across
+                    modern Microsoft technologies.
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        Cloud Foundations
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Azure fundamentals
+                        </li>
+
+                        <li>
+                            Cloud concepts
+                        </li>
+
+                        <li>
+                            Core Azure services
+                        </li>
+
+                        <li>
+                            Infrastructure basics
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        AI &amp; Data
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            AI fundamentals
+                        </li>
+
+                        <li>
+                            Machine learning concepts
+                        </li>
+
+                        <li>
+                            Data fundamentals
+                        </li>
+
+                        <li>
+                            Azure AI services
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Security
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Security concepts
+                        </li>
+
+                        <li>
+                            Identity &amp; access
+                        </li>
+
+                        <li>
+                            Compliance
+                        </li>
+
+                        <li>
+                            Microsoft security solutions
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             AI EXPLANATION
+        ========================== -->
+
+        <section
+            id="aiSection"
+            class="section hidden"
+        >
+
+            <div class="ai-card">
+
+                <div class="ai-symbol">
+                    ✨
+                </div>
+
+                <div class="ai-content">
+
+                    <span class="step-label">
+                        AI LEARNING GUIDE
+                    </span>
+
+                    <h2>
+                        Why is this your next step?
+                    </h2>
+
+
+                    <div
+                        id="aiLoading"
+                        class="ai-loading hidden"
+                    >
+
+                        <div class="spinner"></div>
+
+                        <span>
+                            Generating explanation...
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="aiExplanation"
+                        class="ai-explanation"
+                    >
+                        Complete a learning step to receive
+                        a personalized explanation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RECRUITMENT SECTION
+        ========================== -->
+
+        <section class="recruitment-section">
+
+            <div class="recruitment-glow"></div>
+
+            <div class="recruitment-content">
+
+                <span class="step-label">
+                    MIC DEVELOPMENT
+                </span>
+
+                <h2>
+                    Prepare with purpose.
+                </h2>
+
+                <p>
+                    Build the technical foundation, understand
+                    Microsoft technologies, and develop a structured
+                    learning habit for your development journey.
+                </p>
+
+
+                <div class="journey-line">
+
+                    <div class="journey-item">
+
+                        <span>
+                            01
+                        </span>
+
+                        <strong>
+                            Learn
+                        </strong>
+
+                    </div>
+
+
+                    <div class="journey-arrow">
+                        →
+                    </div>
+
+
+                    <div class="journey-item">
+
+                        <span>
+                            02
+                        </span>
+
+                        <strong>
+                            Practice
+                        </strong>
+
+                    </div>
+
+
+                    <div class="journey-arrow">
+                        →
+                    </div>
+
+
+                    <div class="journey-item">
+
+                        <span>
+                            03
+                        </span>
+
+                        <strong>
+                            Build
+                        </strong>
+
+                    </div>
+
+
+                    <div class="journey-arrow">
+                        →
+                    </div>
+
+
+                    <div class="journey-item">
+
+                        <span>
+                            04
+                        </span>
+
+                        <strong>
+                            Prepare
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+
+            <svg
+                class="microsoft-logo"
+                viewBox="0 0 23 23"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect x="0" y="0" width="11" height="11" fill="#f25022"/>
+                <rect x="12" y="0" width="11" height="11" fill="#7fba00"/>
+                <rect x="0" y="12" width="11" height="11" fill="#00a4ef"/>
+                <rect x="12" y="12" width="11" height="11" fill="#ffb900"/>
+            </svg>
+
+            <span>
+                Microsoft Learning Path Tracker
+            </span>
+
+        </div>
+
+        <p>
+            Built for MIC Development Recruitment
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="data/paths.js"></script>
+    <script src="script.js"></script>
+ 
+</body>
+</html>
