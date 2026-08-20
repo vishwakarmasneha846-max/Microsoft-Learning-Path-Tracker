@@ -2,7 +2,7 @@
 
 A dark, Microsoft-inspired learning path tracker designed for **MIC Development Recruitment**.
 
-The platform helps learners choose a Microsoft technology domain, follow a prerequisite-based learning journey, track their progress, and receive AI-powered explanations for their next learning step.
+The platform helps learners choose a Microsoft technology domain, follow a prerequisite-based learning journey, track their progress, access Microsoft Learn resources, and receive AI-powered explanations for their next learning step.
 
 ---
 
@@ -31,30 +31,35 @@ Build foundational knowledge in:
 - Azure fundamentals
 - Cloud concepts
 - Core Azure services
+- Azure architecture
 - Cloud infrastructure
+- Azure management and governance
 
 ### 🤖 AI & Data
 
 Explore:
 
 - Artificial Intelligence fundamentals
-- Data concepts
-- Machine learning basics
+- AI applications
+- AI agents
+- Machine learning concepts
 - Azure AI services
 
 ### 🔐 Security
 
 Learn the foundations of:
 
-- Cybersecurity
+- Security concepts
 - Identity
+- Microsoft Entra
 - Access management
 - Compliance
 - Microsoft security solutions
+- Microsoft Purview
 
 ---
 
-## ✨ Features
+# ✨ Features
 
 ### 📚 Structured Learning Paths
 
@@ -79,6 +84,7 @@ The application tracks the learner's progress and displays:
 - Available steps
 - Locked steps
 - Total completed steps
+- Progress bar
 
 Progress is stored in the browser using `localStorage`.
 
@@ -140,180 +146,166 @@ Next available step is determined
           ↓
 Frontend sends request to /api/explain
           ↓
-Express.js backend
+Express.js backend receives the request
           ↓
 Google Gemini API
           ↓
 AI generates an explanation
           ↓
-Explanation displayed in the UI
+Explanation is displayed in the UI
+```
 
- microsoft-learning-path-tracker@1.0.0 start
-> node server/server.js
+### AI Request
 
-◇ injected env (1) from .env // tip: ⌘ override existing { override: true }
-Gemini key loaded: true
-Server running at http://localhost:3000
-AI request received: {
-  goal: 'AI & Data',
-  completedStep: 'AI concepts for developers and technology professionals',
-  nextStep: 'Get started with AI applications and agents on Azure'
-}
-Gemini API error: ApiError: {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"method":"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent","service":"generativelanguage.googleapis.com"}}]}}
-    at throwErrorIfNotOK (/Users/sneha/Documents/MIC-Learning-Path-Tracker/node_modules/@google/genai/dist/node/index.cjs:14211:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async /Users/sneha/Documents/MIC-Learning-Path-Tracker/node_modules/@google/genai/dist/node/index.cjs:13874:13
-    at async Models.generateContent (/Users/sneha/Documents/MIC-Learning-Path-Tracker/node_modules/@google/genai/dist/node/index.cjs:15342:24)
-    at async /Users/sneha/Documents/MIC-Learning-Path-Tracker/server/server.js:65:26 {
-  status: 401
-}
+The frontend sends information about:
 
+- Learner's goal
+- Completed learning step
+- Next learning step
 
-Absolutely. Here is a clean, final README.md with the correct technology stack, project structure, Gemini AI details, setup instructions, and Made by Sneha.
+The backend sends this information to Gemini and returns the generated explanation to the frontend.
 
-Copy everything below and replace your current README.md.
-
-# Microsoft Learning Path Tracker
-- Total completed steps
-
-
-Progress is stored in the browser using `localStorage`.
-
-
----
-
-
-### 🔗 Microsoft Learn Resources
-
-
-Every learning step provides a link to the relevant Microsoft Learn resource.
-
-
-Learners can open the resource directly from the application.
-
-
----
-
-
-### ✨ AI Learning Guide
-
-
-After a learner completes a step, the application determines the next available step using prerequisite logic.
-
-
-Google Gemini AI then provides a short explanation of **why that step comes next**.
-
-
-The AI does not decide the learning path.
-
-
-The application's prerequisite logic determines the next step, while Gemini explains the progression.
-
-
----
-
-
-### 🔄 Reset Progress
-
-
-Learners can reset their saved progress and restart the learning journey.
-
-
----
-
-
-### 🌙 Microsoft-Inspired Dark Theme
-
-
-The interface includes:
-
-
-- Dark navy backgrounds
-- Microsoft-inspired blue accents
-- Fluent-inspired UI
-- Microsoft logo
-- Glass-style cards
-- Responsive layouts
-- Progress indicators
-- Interactive learning path cards
-
-
----
-
-
-# 🤖 AI Integration
-
-
-The application uses the **Google Gemini API** to generate personalized learning guidance.
-
-
-### AI Flow
-
-
-```text
-Learner completes a step
-          ↓
-JavaScript checks prerequisites
-          ↓
-Next available step is determined
-          ↓
-Frontend sends request to /api/explain
-          ↓
-Express.js backend
-          ↓
-Google Gemini API
-          ↓
-AI generates an explanation
-          ↓
-Explanation displayed in the UI
-
-The AI receives:
-
-Learner's goal
-Completed learning step
-Next step determined by the application
-
-The AI is instructed to explain why the next step logically follows the completed step.
-
-🛡️ AI Fallback
+### 🛡️ AI Fallback
 
 The application continues to work even if the Gemini API is unavailable.
 
 If the AI request fails, the application displays a predefined fallback explanation.
 
-This prevents the learning tracker from breaking because of an external API failure.
+This prevents an external AI API failure from breaking the learning tracker.
+
+---
+
+# 🧠 Learning Path Logic
+
+The learning paths are stored in:
+
+```text
+data/paths.js
+```
+
+Each learning step contains information such as:
+
+```javascript
+{
+    id: "azure-management",
+    title: "Describe Azure management and governance",
+    type: "Microsoft Learn Learning Path",
+    duration: "1 hr 21 min",
+    prerequisite: "azure-architecture",
+    url: "https://learn.microsoft.com/"
+}
+```
+
+The `prerequisite` property determines the order of the learning journey.
+
+### Step States
+
+**Completed**
+
+The learner has completed the step.
+
+**Available**
+
+The learner has completed the required prerequisite and can now complete the step.
+
+**Locked**
+
+The required prerequisite has not yet been completed.
+
+---
+
+# 🎓 Learning Journeys
+
+## ☁️ Cloud
+
+```text
+Describe cloud concepts
+        ↓
+Describe Azure architecture and services
+        ↓
+Describe Azure management and governance
+        ↓
+Apply Azure skills in guided projects
+        ↓
+Microsoft Certified: Azure Fundamentals
+(AZ-900)
+```
+
+---
+
+## 🤖 AI & Data
+
+```text
+AI concepts for developers and technology professionals
+        ↓
+Get started with AI applications and agents on Azure
+        ↓
+Microsoft Certified: Azure AI Fundamentals
+(AI-901)
+```
+
+---
+
+## 🔐 Security
+
+```text
+Introduction to security, compliance, and identity concepts
+        ↓
+Introduction to Microsoft Entra
+        ↓
+Introduction to Microsoft security solutions
+        ↓
+Introduction to Microsoft Purview
+        ↓
+Microsoft Certified: Security, Compliance, and Identity Fundamentals
+(SC-900)
+```
+
+---
 
 # 🛠️ Technologies Used
 
-Frontend
-HTML5
-CSS3
-JavaScript
-LocalStorage
-Backend
-Node.js
-Express.js
-AI
-Google Gemini API
-@google/genai
-Learning Resources
-Microsoft Learn
-Development Tools
-npm
-Git
-GitHub
+## Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage
+
+## Backend
+
+- Node.js
+- Express.js
+
+## AI
+
+- Google Gemini API
+- `@google/genai`
+
+## Learning Resources
+
+- Microsoft Learn
+
+## Development Tools
+
+- npm
+- Git
+- GitHub
+
+---
 
 # 📁 Project Structure
 
+```text
 Microsoft-Learning-Path-Tracker/
 │
 ├── data/
-│   └── path.js
+│   └── paths.js
 │       └── Learning path data for Cloud, AI & Data, and Security
 │
 ├── images/
 │   └── icons.png
-│       └── Website icon / favicon
+│       └── Website favicon / icon
 │
 ├── server/
 │   └── server.js
@@ -342,17 +334,224 @@ Microsoft-Learning-Path-Tracker/
 │
 └── .env
     └── Gemini API key - LOCAL ONLY
+```
 
-# 👥 Target Audience
+> **Important:** `.env` should never be uploaded to GitHub.
 
-This project is designed for students and freshers who want to build a structured foundation in Microsoft technologies and prepare for Microsoft certification pathways.
+---
 
-#🏢 Built For
+# 🔐 Environment Variables
 
-MIC Development Recruitment
+The Gemini API key is stored locally in a `.env` file.
 
-The project helps candidates develop a structured learning habit and build foundational knowledge across Microsoft technology domains.
+Create a file named:
+
+```text
+.env
+```
+
+Add:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+The actual API key should never be placed directly inside:
+
+- `index.html`
+- `script.js`
+- `paths.js`
+- `README.md`
+- `server.js`
+
+The `.env` file is excluded from Git using `.gitignore`.
+
+---
+
+# ▶️ Running the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Then:
+
+```bash
+cd Microsoft-Learning-Path-Tracker
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create the `.env` file
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+### 4. Start the server
+
+```bash
+npm start
+```
+
+The server should start at:
+
+```text
+http://localhost:3000
+```
+
+Open the address in your browser.
+
+---
+
+# 🔌 Backend API
+
+The application provides the following API endpoint:
+
+```text
+POST /api/explain
+```
+
+The frontend sends the completed and next learning steps to the Express backend.
+
+The backend communicates with Google Gemini and returns an explanation to the frontend.
+
+---
+
+# 🌐 Application Architecture
+
+```text
+                  Browser
+                     │
+                     │
+        ┌────────────┴────────────┐
+        │                         │
+    index.html               script.js
+        │                         │
+        │                    /api/explain
+        │                         │
+        └────────────┬────────────┘
+                     ↓
+                Express.js
+                     │
+                     ↓
+               Gemini API
+                     │
+                     ↓
+              AI Explanation
+                     │
+                     ↓
+                  Browser
+```
+
+---
+
+# 💾 Data Storage
+
+Learning progress is stored in the browser using `localStorage`.
+
+The application uses:
+
+```text
+microsoftLearningProgress
+```
+
+Example:
+
+```json
+{
+    "cloud": [
+        "cloud-concepts",
+        "azure-architecture"
+    ],
+    "ai": [
+        "ai-concepts"
+    ]
+}
+```
+
+No database is required for the current version.
+
+---
+
+# 🎨 User Interface
+
+The website includes:
+
+- Microsoft-inspired navigation
+- Hero section
+- Domain selection
+- Learning path cards
+- Progress tracking
+- Completion states
+- AI Learning Guide
+- Microsoft Learn links
+- Reset progress functionality
+- Responsive design
+
+---
+
+# 🎯 Target Audience
+
+The project is designed for:
+
+- Students
+- Freshers
+- Beginners
+- Developers starting with Microsoft technologies
+- Learners preparing for Microsoft fundamentals certifications
+- Candidates participating in MIC Development Recruitment
+
+---
+
+# 🏢 Built For
+
+**MIC Development Recruitment**
+
+The project helps candidates build a structured learning habit, understand Microsoft technologies, and prepare for foundational certification pathways.
+
+---
+
+# 🚀 Future Improvements
+
+Possible future improvements include:
+
+- User accounts
+- Cloud-based progress synchronization
+- Additional Microsoft technology domains
+- More certification pathways
+- Learning streaks
+- Achievement badges
+- Personalized learning goals
+- Advanced AI recommendations
+- Quizzes and assessments
+- Admin dashboard
+- Learning analytics
+
+---
 
 # 👩‍💻 Made By
 
-Sneha
+## Sneha
+
+Built for **MIC Development Recruitment**.
+
+---
+
+# 📄 License
+
+This project was created for educational and recruitment purposes.
+
+---
+
+## ⭐ Acknowledgements
+
+Learning resources are based on publicly available Microsoft Learn content.
+
+AI-powered learning guidance is provided using the Google Gemini API.
