@@ -217,54 +217,6 @@ The learner has completed the required prerequisite and can now complete the ste
 
 The required prerequisite has not yet been completed.
 
----
-
-# 🎓 Learning Journeys
-
-## ☁️ Cloud
-
-```text
-Describe cloud concepts
-        ↓
-Describe Azure architecture and services
-        ↓
-Describe Azure management and governance
-        ↓
-Apply Azure skills in guided projects
-        ↓
-Microsoft Certified: Azure Fundamentals
-(AZ-900)
-```
-
----
-
-## 🤖 AI & Data
-
-```text
-AI concepts for developers and technology professionals
-        ↓
-Get started with AI applications and agents on Azure
-        ↓
-Microsoft Certified: Azure AI Fundamentals
-(AI-901)
-```
-
----
-
-## 🔐 Security
-
-```text
-Introduction to security, compliance, and identity concepts
-        ↓
-Introduction to Microsoft Entra
-        ↓
-Introduction to Microsoft security solutions
-        ↓
-Introduction to Microsoft Purview
-        ↓
-Microsoft Certified: Security, Compliance, and Identity Fundamentals
-(SC-900)
-```
 
 ---
 
