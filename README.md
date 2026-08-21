@@ -68,13 +68,71 @@ Learn the foundations of:
 
 ### 📚 Structured Learning Paths
 
+Learning steps are arranged according to prerequisites, allowing learners to build knowledge progressively.
+
+Each learning step can be:
+
+- **Completed**
+- **Available**
+- **Locked**
+
+A learner must complete the prerequisite step before the next step becomes available.
+
+---
+
 ### 📊 Progress Tracking
+
+The application tracks the learner's progress and displays:
+
+- Completion percentage
+- Completed steps
+- Available steps
+- Locked steps
+- Total completed steps
+- Progress bar
+
+Progress is stored in the browser using `localStorage`.
+
+---
+
+### 🔗 Microsoft Learn Resources
+
+Every learning step provides a link to the relevant Microsoft Learn resource.
+
+Learners can open the resource directly from the application.
+
+---
 
 ### ✨ AI Learning Guide
 
+After a learner completes a step, the application determines the next available step using prerequisite logic.
+
+Google Gemini AI then provides a short explanation of **why that step comes next**.
+
+The AI does not decide the learning path.
+
+The application's prerequisite logic determines the next step, while Gemini explains the progression.
+
+---
+
 ### 🔄 Reset Progress
 
+Learners can reset their saved progress and restart the learning journey.
+
+---
+
 ### 🌙 Microsoft-Inspired Dark Theme
+
+The interface includes:
+
+- Dark navy backgrounds
+- Microsoft-inspired blue accents
+- Fluent-inspired UI
+- Microsoft logo
+- Glass-style cards
+- Responsive layouts
+- Progress indicators
+- Interactive learning path cards
 
 ---
 
@@ -86,19 +144,19 @@ The application uses the **Google Gemini API** to generate personalized learning
 
 ```text
 Learner completes a step
-          ↓
+         ↓
 JavaScript checks prerequisites
-          ↓
+         ↓
 Next available step is determined
-          ↓
+         ↓
 Frontend sends request to /api/explain
-          ↓
+         ↓
 Express.js backend receives the request
-          ↓
+         ↓
 Google Gemini API
-          ↓
+         ↓
 AI generates an explanation
-          ↓
+         ↓
 Explanation is displayed in the UI
 ```
 
@@ -119,6 +177,94 @@ The application continues to work even if the Gemini API is unavailable.
 If the AI request fails, the application displays a predefined fallback explanation.
 
 This prevents an external AI API failure from breaking the learning tracker.
+
+---
+
+# 🧠 Learning Path Logic
+
+The learning paths are stored in:
+
+```text
+data/paths.js
+```
+
+Each learning step contains information such as:
+
+```javascript
+{
+    id: "azure-management",
+    title: "Describe Azure management and governance",
+    type: "Microsoft Learn Learning Path",
+    duration: "1 hr 21 min",
+    prerequisite: "azure-architecture",
+    url: "https://learn.microsoft.com/"
+}
+```
+
+The `prerequisite` property determines the order of the learning journey.
+
+### Step States
+
+**Completed**
+
+The learner has completed the step.
+
+**Available**
+
+The learner has completed the required prerequisite and can now complete the step.
+
+**Locked**
+
+The required prerequisite has not yet been completed.
+
+---
+
+# 🎓 Learning Journeys
+
+## ☁️ Cloud
+
+```text
+Describe cloud concepts
+        ↓
+Describe Azure architecture and services
+        ↓
+Describe Azure management and governance
+        ↓
+Apply Azure skills in guided projects
+        ↓
+Microsoft Certified: Azure Fundamentals
+(AZ-900)
+```
+
+---
+
+## 🤖 AI & Data
+
+```text
+AI concepts for developers and technology professionals
+        ↓
+Get started with AI applications and agents on Azure
+        ↓
+Microsoft Certified: Azure AI Fundamentals
+(AI-901)
+```
+
+---
+
+## 🔐 Security
+
+```text
+Introduction to security, compliance, and identity concepts
+        ↓
+Introduction to Microsoft Entra
+        ↓
+Introduction to Microsoft security solutions
+        ↓
+Introduction to Microsoft Purview
+        ↓
+Microsoft Certified: Security, Compliance, and Identity Fundamentals
+(SC-900)
+```
 
 ---
 
@@ -192,52 +338,80 @@ Microsoft-Learning-Path-Tracker/
 │   └── Files excluded from Git
 │
 └── .env
-    └── Gemini API key - LOCAL ONLY
+   └── Gemini API key - LOCAL ONLY
 ```
 
 > **Important:** `.env` should never be uploaded to GitHub.
 
 ---
 
-# ▶️ Running the Project Locally
+# 🔐 Environment Variables
 
-### 1. Clone the repository
+The Gemini API key is stored locally in a `.env` file.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+Create a file named:
+
+```text
+.env
 ```
 
-Then:
-
-```bash
-cd Microsoft-Learning-Path-Tracker
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Create the `.env` file
+Add:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 4. Start the server
+The actual API key should never be placed directly inside:
 
-```bash
-npm start
-```
+- `index.html`
+- `script.js`
+- `paths.js`
+- `README.md`
+- `server.js`
 
-The server should start at:
+The `.env` file is excluded from Git using `.gitignore`.
+
+---
+
+# 🔌 Backend API
+
+The application provides the following API endpoint:
 
 ```text
-http://localhost:3000
+POST /api/explain
 ```
 
-Open the address in your browser.
+The frontend sends the completed and next learning steps to the Express backend.
+
+The backend communicates with Google Gemini and returns an explanation to the frontend.
+
+---
+
+# 🌐 Application Architecture
+
+```text
+                  Browser
+                     │
+                     │
+        ┌────────────┴────────────┐
+        │                         │
+    index.html               script.js
+        │                         │
+        │                    /api/explain
+        │                         │
+        └────────────┬────────────┘
+                     ↓
+                Express.js
+                     │
+                     ↓
+               Gemini API
+                     │
+                     ↓
+              AI Explanation
+                     │
+                     ↓
+                  Browser
+```
 
 ---
 
@@ -255,13 +429,13 @@ Example:
 
 ```json
 {
-    "cloud": [
-        "cloud-concepts",
-        "azure-architecture"
-    ],
-    "ai": [
-        "ai-concepts"
-    ]
+"cloud": [
+"cloud-concepts",
+"azure-architecture"
+],
+"ai": [
+"ai-concepts"
+]
 }
 ```
 
@@ -320,14 +494,6 @@ Built for **MIC Development Recruitment**.
 
 ---
 
-# 📄 License
-
-This project was created for educational and recruitment purposes.
-
----
-
 ## ⭐ Acknowledgements
 
 Learning resources are based on publicly available Microsoft Learn content.
-
-AI-powered learning guidance is provided using the Google Gemini API.
