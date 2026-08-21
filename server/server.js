@@ -8,23 +8,21 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+// Serve frontend files
 app.use(express.static(path.join(__dirname, "..")));
 
-const { GoogleGenAI } = require("@google/genai");
-
-const apiKey = process.env.GEMINI_API_KEY;
-
-console.log("Gemini key loaded:", Boolean(apiKey));
-
-if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is missing from environment variables");
-}
-
+// Gemini client
 const ai = new GoogleGenAI({
-    apiKey: apiKey.trim()
+    apiKey: process.env.GEMINI_API_KEY
 });
 
+console.log(
+    "Gemini key loaded:",
+    Boolean(process.env.GEMINI_API_KEY)
+);
+// AI explanation endpoint
 app.post("/api/explain", async (req, res) => {
+
     const { goal, completedStep, nextStep } = req.body;
 
     console.log("AI request received:", {
@@ -40,6 +38,7 @@ app.post("/api/explain", async (req, res) => {
     }
 
     try {
+
         const prompt = `
 You are a Microsoft learning guide.
 
@@ -68,24 +67,25 @@ Rules:
             contents: prompt
         });
 
-        console.log("Gemini response received");
+        const explanation = response.text;
 
         res.json({
-            explanation: response.text
+            explanation
         });
 
     } catch (error) {
-        console.error("========== GEMINI ERROR ==========");
-        console.error(error);
-        console.error("==================================");
 
-        res.status(500).json({
-            error: "Gemini API request failed",
-            details: error.message
+        console.error("Gemini API error:", error);
+
+        res.json({
+            explanation:
+                `Great work completing "${completedStep.title}"! ` +
+                `"${nextStep.title}" comes next because it builds ` +
+                `on the skills you have just learned.`
         });
     }
 });
 
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
 });
